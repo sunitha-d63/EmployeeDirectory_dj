@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Employee Directory{% endblock %}
+{% block breadcrumbs %}Employees{% endblock %}
+
+{% block content %}
+  <h2>Employee Directory</h2>
+
+  <!-- Department Filter -->
+  <form method="get" action="">
+    <label for="department">Department:</label>
+    <select name="department" id="department" onchange="this.form.submit()">
+      <option value="">All</option>
+      {% for dept in departments %}
+        <option value="{{ dept.id }}" {% if dept.id|stringformat:'s' == selected_department %}selected{% endif %}>
+          {{ dept.name }}
+        </option>
+      {% endfor %}
+    </select>
+  </form>
+
+  <!-- Employee Table -->
+  <table border="1" cellspacing="0" cellpadding="5">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Department</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for employee in employees %}
+      <tr>
+        <td>{{ employee.name }}</td>
+        <td>{{ employee.email }}</td>
+        <td>{{ employee.phone }}</td>
+        <td>{{ employee.department.name }}</td>
+        <td>
+          <a href="{% url 'employee_detail' employee.pk %}">View</a> |
+          <a href="{% url 'employee_edit' employee.pk %}">Edit</a> |
+          <a href="{% url 'employee_delete' employee.pk %}">Delete</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No employees found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <p><a href="{% url 'employee_add' %}">➕ Add Employee</a></p>
+{% endblock %}

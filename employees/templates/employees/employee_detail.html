@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block breadcrumbs %}{{ breadcrumb }}{% endblock %}
+{% block content %}
+  <h2>{{ employee.name }}</h2>
+  <p><strong>Department:</strong> {{ employee.department.name }}</p>
+  <p><strong>Email:</strong> {{ employee.email }}</p>
+  <p><strong>Phone:</strong> {{ employee.phone }}</p>
+  <p>
+    <a href="{% url 'employee_edit' employee.pk %}">Edit</a> |
+    <a href="{% url 'employee_delete' employee.pk %}">Delete</a> |
+    <a href="{% url 'employee_list' %}">Back</a>
+  </p>
+{% endblock %}
